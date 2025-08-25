@@ -85,3 +85,92 @@ function login()
         }
     
     }
+    function admin_get_users()
+{
+
+    let table = document.getElementById('admin_user_table');
+
+    let x = JSON.parse(localStorage.getItem(user_key)) || [];
+
+    if(x.length == 0)
+    {
+        table.innerHTML = "<tr><td colspan='6'>No Users Found</td></tr>";
+        return;
+    }
+    else
+    {
+        table.innerHTML = "";
+
+        for (let i = 0; i < x.length; i++) 
+        {
+            let tr = document.createElement('tr');
+            tr.innerHTML = `<td>${i+1}</td>
+                            <td>${x[i].username || ""}</td>
+                            <td>${x[i].email || ""}</td>
+                            
+                            <td>${x[i].status == 1 ? "Active" : "Not Active"}</td>
+                            <td>
+                                <button style="margin: 4px;" class="btn btn-danger" onclick="block_user(${i})">Block</button>
+                                <button style="margin: 4px;" class="btn btn-success" onclick="unblock_user(${i})">Unblock</button>
+                                <button style="margin: 4px;" class="btn btn-danger" onclick="delete_user(${i})">Delete</button>
+                            </td>`;
+
+            table.appendChild(tr);
+        }
+
+    }
+
+}
+function block_user(index)
+{
+    
+    if(confirm('Are you sure to block this user?'))
+    {
+        let x = JSON.parse(localStorage.getItem(user_key)) || [];
+
+        x[index].status = 0;
+
+        localStorage.setItem(user_key, JSON.stringify(x));
+
+        alert('User Blocked');
+
+        admin_get_users();
+    }
+
+}
+
+function unblock_user(index)
+{
+    
+    if(confirm('Are you sure to unblock this user?'))
+    {
+        let x = JSON.parse(localStorage.getItem(user_key)) || [];
+
+        x[index].status = 1;
+
+        localStorage.setItem(user_key, JSON.stringify(x));
+
+        alert('User Unblocked');
+
+        admin_get_users();
+    }
+
+}
+
+function delete_user(index)
+{
+    
+    if(confirm('Are you sure to delete this user?'))
+    {
+        let x = JSON.parse(localStorage.getItem(user_key)) || [];
+
+        x.splice(index, 1);
+
+        localStorage.setItem(user_key, JSON.stringify(x));
+
+        alert('User Deleted');
+
+        admin_get_users();
+    }
+
+}
